@@ -1,3 +1,4 @@
+/** biome-ignore-all lint/suspicious/noArrayIndexKey: <explanation> */
 "use client"
 import { useState } from "react";
 import { Star } from "lucide-react";
@@ -31,25 +32,24 @@ export default function StarRating(props: StarRatingProps) {
   const clampedVote = Math.max(0, Math.min(10, displayValue));
   const percentage = (clampedVote / 10) * 100;
 
-  // Обработка клика по звезде
   const handleStarClick = (index: number) => {
     if (editable) {
-      // Преобразуем индекс 0-4 в шкалу 0-10 (каждая звезда = 2 балла)
       props.setRating((index + 1) * 2);
     }
   };
 
   return (
-    <div className={`flex items-center justify-between gap-3 ${editable ? "cursor-pointer" : ""}`}>
+    <div className={`flex items-center justify-between gap-3 transition-colors duration-300 ${editable ? "cursor-pointer" : ""}`}>
       <div className="flex items-center gap-2">
         
         <div className="relative w-max">
-          {/* Фоновые (пустые) звезды */}
-          <div className="flex gap-1 w-max">
+          {/* Background Stars (Empty) - Прибрали gap-1, додали px-[2px] */}
+          <div className="flex w-max">
             {[...Array(5)].map((_, i) => (
               <Star 
                 key={`bg-star-${i}`} 
-                className="w-6 h-6 text-zinc-700 fill-zinc-800" 
+                // px-[2px] замінює gap і робить хитбокс безперервним
+                className="w-7 h-7 px-[2px] text-zinc-300 fill-zinc-200 dark:text-zinc-700 dark:fill-zinc-800 transition-colors duration-300" 
                 onMouseEnter={() => editable && setHoverRating((i + 1) * 2)}
                 onMouseLeave={() => editable && setHoverRating(null)}
                 onClick={() => handleStarClick(i)}
@@ -57,38 +57,43 @@ export default function StarRating(props: StarRatingProps) {
             ))}
           </div>
 
-          {/* Заполненные звезды (через ширину контейнера) */}
+          {/* Foreground Stars (Filled) - Аналогічно без gap */}
           <div
-            className="absolute top-0 left-0 overflow-hidden h-full pointer-events-none"
+            className="absolute top-0 left-0 overflow-hidden h-full pointer-events-none transition-all duration-300"
             style={{ width: `${percentage}%` }}
           >
-            <div className="flex gap-1 w-max">
+            <div className="flex w-max">
               {[...Array(5)].map((_, i) => (
                 <Star 
                   key={`fg-star-${i}`} 
-                  className="w-6 h-6 text-yellow-500 fill-yellow-500" 
+                  className="w-7 h-7 px-[2px] text-yellow-500 fill-yellow-500" 
                 />
               ))}
             </div>
           </div>
         </div>
 
-        {/* Числовое значение */}
-        <span className="text-xl font-bold text-yellow-500 min-w-[1.5em]">
+        {/* Rating Value */}
+        <span className="text-xl font-bold text-yellow-600 dark:text-yellow-500 min-w-[1.5em]">
           {clampedVote.toFixed(1)}
         </span>
 
-        {/* Статистика голосов (только в режиме чтения) */}
         {!editable && vote_count !== undefined && (
-          <span className="text-xl text-gray-500">
-            / 10 | votes: {vote_count}
+          <span className="text-sm md:text-xl text-zinc-500 dark:text-zinc-400 font-medium">
+            <span className="opacity-50">/ 10</span> 
+            {vote_count !== null && (
+              <span className="ml-2 text-zinc-400 dark:text-zinc-500 text-xs uppercase tracking-tighter">
+                | {vote_count} голосів
+              </span>
+            )}
           </span>
         )}
       </div>
-      
-      {/* Логотип TMDB (обычно скрываем при редактировании, чтобы не мешать) */}
+  
       {!editable && (
-        <Image src="/images/tmdb_logo.png" alt="tmdb_logo" width={70} height={30} />
+        <div className="opacity-80 hover:opacity-100 transition-opacity hidden sm:block">
+          <Image src="/images/tmdb_logo.png" alt="tmdb_logo" width={70} height={30} className="dark:brightness-110" />
+        </div>
       )}
     </div>
   );

@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getServerSession } from "next-auth/next";
-import LogoutButton from "./logout-button";
-import NavDropdown from "./nav-dropdown";
+import NavDropdown from "../features/nav-dropdown";
 
 export default async function Header() {
 	const session = await getServerSession();

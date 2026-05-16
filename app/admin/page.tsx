@@ -1,4 +1,4 @@
-import CreateMovieForm from "@/components/create-film";
+import CreateMovieForm from "@/components/widgets/create-film";
 
 export default function AdminPage() {
   return (

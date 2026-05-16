@@ -1,9 +1,10 @@
 // app/movie/[movie_id]/page.tsx
-import FilmInfo from "@/components/film-info";
-import TrailerPlayer from "@/components/trailer-player";
-import UserReviewSection from "@/components/user-review-section";
+
+import TrailerPlayer from "@/components/shared/trailer-player";
+import FilmInfo from "@/components/widgets/film-info";
+import UserReviewSection from "@/components/widgets/user-review-section";
 import { getMovieById } from "@/services/recommendation-service";
-import { Movie } from "@/shared/interfaces/tmdb-interfaces";
+import type { Movie } from "@/shared/interfaces/tmdb-interfaces";
 
 export default async function FilmPage({
 	params,
@@ -15,9 +16,9 @@ export default async function FilmPage({
 
 	return (
 		<main className="flex flex-col items-center justify-center pt-10 px-4">
-        <FilmInfo movie={movie} />
-        <TrailerPlayer movie_id={result.movie_id} />
-				<UserReviewSection movieTitle={movie.title} tmdbId={result.movie_id} />
+			<FilmInfo movie={movie} />
+			<TrailerPlayer movie_id={result.movie_id} />
+			<UserReviewSection movieTitle={movie.title} tmdbId={result.movie_id} />
 		</main>
 	);
 }

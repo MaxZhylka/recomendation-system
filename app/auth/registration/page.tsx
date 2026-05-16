@@ -1,4 +1,4 @@
-import RegisterForm from "@/components/registration-form";
+import RegisterForm from "@/components/widgets/registration-form";
 
 export default function RegistrationPage() {
   return (

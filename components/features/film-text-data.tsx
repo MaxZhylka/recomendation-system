@@ -1,9 +1,9 @@
-import { Movie } from "@/shared/interfaces/tmdb-interfaces";
-import StarRating from "./star-rating";
-import GenreChips from "./genre-chips";
-import Divider from "./divider";
+import type { Movie } from "@/shared/interfaces/tmdb-interfaces";
+import GenreChips from "../shared/genre-chips";
+import GoToTrailerButton from "../shared/go-to-trailer-button";
+import Divider from "../shared/divider";
 import FilmMetadata from "./film-metadata";
-import GoToTrailerButton from "./go-to-trailer-button";
+import StarRating from "./star-rating";
 
 export default function FilmTextData({ movie }: { readonly movie: Movie }) {
 	return (

@@ -1,9 +1,9 @@
 "use client";
 import React, { useRef, useState } from "react";
-import type { Movie } from "@/shared/interfaces/tmdb-interfaces";
-import FilmCard from "./film-card";
+import { FreeMode, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, FreeMode } from "swiper/modules";
+import type { Movie } from "@/shared/interfaces/tmdb-interfaces";
+import FilmCard from "../features/film-card";
 
 import "swiper/css";
 import "swiper/css/navigation";
